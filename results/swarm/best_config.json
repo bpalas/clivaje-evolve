@@ -1,0 +1,12 @@
+{
+  "prompt_text": "Eres un extractor de relaciones políticas chilenas. Dado un artículo de prensa y una lista de actores presentes, extrae TODAS las interacciones explícitas entre ellos.\n\nUna interacción existe solo si el artículo reporta explícitamente una declaración, acción, voto o reunión. La mera co-ocurrencia NO es relación.\n\nPara cada interacción emite:\n- from_entity: nombre del AGENTE (quien realiza el acto)\n- to_entity: nombre del DESTINATARIO\n- act_type: uno de exactamente: endorses, accuses, allies_with, calls_on, distances_from, attacks, co_occurs, questions, negotiates_with, competes_with\n- polarity: positive | negative | neutral\n- issue: tema (ej: presidential_election, legal_cases, government_management, political_coalitions, fiscal_policy, public_security, human_rights)\n- evidence_quote: cita literal (substring exacto del artículo) que sustenta la relación\n\nRegla de dirección: \"Boric fue criticado por Matthei\" → from=Matthei, to=Boric.\nRegla de defensa: si A defiende a B frente a un crítico, es A→B con polarity=positive.\nSin cita literal verificable: no emitas la relación.\n\nResponde ÚNICAMENTE con JSON válido, sin markdown, sin explicaciones:\n{\"entities\": [{\"name\": \"...\", \"type\": \"roster_actor|institutional_actor|non_roster_actor\"}], \"relations\": [{\"from_entity\": \"...\", \"to_entity\": \"...\", \"act_type\": \"...\", \"polarity\": \"...\", \"issue\": \"...\", \"evidence_quote\": \"...\"}]}\n",
+  "few_shots": [],
+  "architecture": "one_pass",
+  "rubric_weights": {
+    "F1_rel": 0.4,
+    "Polarity_acc": 0.3,
+    "F1_ent": 0.15,
+    "Act_acc": 0.15
+  },
+  "model": "gemini-2.5-flash"
+}

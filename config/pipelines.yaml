@@ -1,0 +1,65 @@
+# Configuraciones del torneo de pipelines
+# Cada pipeline es: detector × k × threshold × ventana_temporal
+# Resultado se guarda en results/leaderboard/
+
+defaults:
+  k_min_edges: 3          # mínimo de aristas para incluir un par (actor₁, actor₂)
+  sign_rule: sum          # [sum | majority | weighted]
+  window: semester        # [semester | annual]
+  n_perm: 1000            # iteraciones del null model (sign permutation)
+  k_pcd: 2                # número de bloques para PCD
+
+pipelines:
+  P1:
+    name: "PCD-k2-baseline"
+    detector: pcd
+    k: 2
+    align_T: false
+    description: "Baseline — PCD bipartición, sin análisis temático"
+
+  P2:
+    name: "PCD-k2-full"
+    detector: pcd
+    k: 2
+    align_T: true
+    description: "Recomendado — PCD + Align_T + núcleo"
+
+  P3:
+    name: "PCD-k3"
+    detector: pcd
+    k: 3
+    align_T: true
+    description: "Test hipótesis 3 facciones (vs bipartición clásica)"
+
+  P4:
+    name: "FAULTANA-benchmark"
+    detector: faultana
+    k: 2
+    align_T: true
+    description: "Benchmark H01 — requiere código FAULTANA"
+    status: pending        # ← activar cuando haya código de FAULTANA
+
+  P5:
+    name: "EigenSign-baseline"
+    detector: eigensign
+    k: 2
+    align_T: false
+    description: "Baseline espectral — más rápido, sin neutrales"
+
+# Métricas de evaluación (en este orden de prioridad)
+metrics:
+  - name: antagonism
+    description: "Fracción aristas negativas entre bloques"
+    target: maximize
+  - name: sai
+    description: "Signed Alignment Index = Antagonism × Alignment"
+    target: maximize
+  - name: p_eig
+    description: "Polarización espectral — λ_max de A^±"
+    target: maximize
+  - name: jaccard_stability
+    description: "Jaccard entre particiones de snapshots consecutivos (H04)"
+    target: maximize
+  - name: align_T
+    description: "Alineación temática vs null model (H02)"
+    target: pvalue_lt_0.05

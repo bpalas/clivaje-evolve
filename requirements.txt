@@ -1,0 +1,37 @@
+# Dependencias del pipeline experimental
+# Probado con Python 3.13. Instalar: pip install -r requirements.txt
+#
+# Versiones PINNEADAS a las usadas para generar los resultados de la tesis
+# (reproducibilidad). Para un entorno nuevo más flexible, relajar == a >=.
+
+# Core científico
+numpy==2.2.6
+scipy==1.16.1
+pandas==2.3.2
+
+# Redes
+networkx==3.5
+
+# Métricas / álgebra lineal
+scikit-learn==1.7.1     # NMI, Rand ajustado
+
+# Visualización
+matplotlib==3.10.6
+seaborn==0.13.2
+
+# Formato de datos
+pyarrow==21.0.0         # lectura/escritura de parquet (corpus Bro)
+openpyxl>=3.1           # exportar tablas a xlsx (opcional)
+
+# Tests
+pytest>=8.0
+
+# Swarm optimizer
+google-genai>=1.0
+rapidfuzz>=3.0
+pyyaml>=6.0
+
+# Opcionales (no requeridos para el pipeline base)
+# diptest>=0.9          # test de bimodalidad de Hartigan (stage 2)
+# jupyter>=1.0          # notebooks
+# numba>=0.59           # acelerar null models si el benchmark lo justifica

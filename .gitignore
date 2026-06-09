@@ -1,0 +1,25 @@
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python / venv
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Resultados de corridas de prueba (no los resultados de tesis en results/)
+results_*/
+
+# Data: no versionar (tamaño + licencia). Solo el sample.
+/data/*
+!/data/sample/
+
+# Timing del benchmark (efímero, depende de la máquina)
+results/benchmark_timing.csv
+
+# Parquets grandes (se regeneran con run.py)
+results/stage0_clean.parquet
+results/stage0_with_macrotopics.parquet

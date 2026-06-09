@@ -1,0 +1,22 @@
+{
+  "test": "Mann-Whitney U, estabilidad eigenvector pre/post 2019-H2",
+  "n_pre": 11,
+  "n_post": 13,
+  "mean_pre": 0.6892,
+  "mean_post": 0.7375,
+  "median_pre": 0.6959,
+  "median_post": 0.7454,
+  "U_pre_vs_post": 50.0,
+  "p_one_sided_less": 0.1119,
+  "p_two_sided": 0.2237,
+  "cliffs_delta": 0.3007,
+  "cliffs_delta_check_fromU": 0.3007,
+  "delta_magnitude": "pequeno",
+  "delta_CI95_boot": [
+    -0.1748,
+    0.7343
+  ],
+  "ci_includes_zero": true,
+  "power_for_observed_effect_alpha05": 0.348,
+  "n_boot": 20000
+}

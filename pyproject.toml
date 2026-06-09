@@ -1,0 +1,27 @@
+[project]
+name = "chilean-signed-cleavage"
+version = "0.1.0"
+description = "Pipeline de construcción y análisis de redes signadas de élite chilena desde texto"
+authors = [{ name = "Benjamín Palacios Santana" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.16",
+    "pandas>=2.3",
+    "networkx>=3.5",
+    "scikit-learn>=1.7",
+    "matplotlib>=3.10",
+    "seaborn>=0.13",
+    "pyarrow>=21.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+# pytest encuentra los módulos de src/ sin sys.path hacks
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
